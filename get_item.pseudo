@@ -1,0 +1,46 @@
+
+	While game does not equal END
+	    ALLOW COLLECTION
+           INPUT ACTION
+
+          IF current room is research lab and item requested is keycard
+        
+              *You see a KEYCARD *
+               enter move:
+               INPUT get keycard
+               OUTPUT keycard grabbed!
+               SET Inventory["Keycard"]
+
+          ELIF current room is medical bay  and item requested is med kit
+             *You see a Med Kit *
+              enter move:
+              INPUT get med kit
+              med kit grabbed!
+              SET Inventory["Keycard", "Med Kit"]
+          
+          ELIF current_room is SOS room and item requested is flare gun
+             *You see a flare gun *
+              enter move:
+              INPUT get flare gun
+              OUTPUT flare gun grabbed!
+              SET Inventory["keycard", "med kit", "flare gun"]
+
+          ELIF current room is armory and item requested is gun        
+             *You see a gun * 
+              enter move:
+              INPUT get antidote
+              OUTPUT That item is not in this room!!!
+              enter move:
+              Inventory["keycard", "med kit", "flare gun"]
+
+         ELIF current room is kitchen and item requested is food 
+             enter move:
+             INPUT get tool
+             OUTPUT That is not a valid item!!!
+             enter move:
+             Inventory["keycard", "med kit", "flare gun"]
+
+    	   Else
+             OUTPUT That is not a valid item!!!
+          
+
